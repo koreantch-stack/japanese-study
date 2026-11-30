@@ -2,9 +2,17 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4ec"><title>EP.25 빌린 책에 밑줄을 긋고 싶을 때 | Jay's Life in Japan</title>
 <style>
 :root{--bg:#f6f4ec;--paper:#fffefa;--ink:#24352c;--muted:#718076;--green:#477657;--line:#e3e5d9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Noto Sans KR",sans-serif;padding-bottom:85px}.wrap{max-width:850px;margin:24px auto;padding:0 16px}.top,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:15px}.top{background:linear-gradient(120deg,#e7eee9,#f3e7d6)}.eyebrow{font-size:12px;color:var(--green);font-weight:800}.title{font-size:clamp(27px,5vw,38px);line-height:1.3;margin:8px 0}.muted,.ko{color:var(--muted)}.jp{font-size:19px;font-weight:650;line-height:1.95}.line{padding:13px 0;border-bottom:1px dashed var(--line)}.line:last-child{border:0}.ko{margin-top:5px;filter:blur(5px);cursor:pointer;user-select:none;transition:filter .2s}.ko.revealed{filter:none;user-select:text}.ko:not(.revealed):active{filter:blur(3px)}.table{width:100%;border-collapse:collapse}.table td,.table th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tag{display:inline-block;background:#e7eee9;color:#315b40;padding:3px 9px;border-radius:20px;font-size:12px}h2{font-size:21px;margin:0 0 12px}.quiz{padding:13px 0;border-bottom:1px solid var(--line)}.choice{display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.choice.correct{border-color:#477657;background:#e7eee9}.choice.wrong{border-color:#b65b50;background:#fae9e6}.explain{display:none;color:var(--muted);font-size:14px}.explain.show{display:block}a{color:var(--green)}
-</style></head><body><main class="wrap">
+/* Shared reading-size control */
+#readingSettings{position:fixed;top:10px;right:12px;z-index:2147483001;font:inherit}
+#readingSettings button{border:1px solid #d8dfd5;border-radius:999px;background:#fffefa;color:#24352c;padding:8px 12px;font-weight:750;box-shadow:0 2px 10px #24352c18;cursor:pointer}
+#readingPanel{display:none;position:fixed;top:54px;right:12px;z-index:2147483002;width:min(280px,calc(100vw - 24px));padding:14px;background:#fffefa;border:1px solid #d8dfd5;border-radius:14px;box-shadow:0 8px 28px #24352c25;color:#24352c}
+#readingPanel.open{display:block}#readingPanel strong{display:block;margin-bottom:10px}#readingPanel .size-options{display:flex;gap:6px}#readingPanel .size-options button{flex:1;border:1px solid #d8dfd5;border-radius:9px;padding:9px 5px;background:#f2f4ee;color:#24352c;font-size:13px}#readingPanel .size-options button.active{background:#477657;color:white;border-color:#477657}#readingPanel small{display:block;margin-top:9px;color:#718076;font-size:12px}
+html{--reading-zoom:1}html.reading-large{zoom:1.12}html.reading-xlarge{zoom:1.25}
+@media(max-width:600px){#readingSettings{top:8px;right:8px}#readingSettings button{padding:7px 10px;font-size:13px}}
+.bottom-nav a span.jy-ni{display:block;height:30px;margin-bottom:1px}.bottom-nav a span.jy-ni img{width:30px;height:30px;object-fit:contain;display:inline-block;vertical-align:top}#jyListBtn{position:fixed;top:10px;left:12px;z-index:2147483001;border:1px solid #d8dfd5;border-radius:999px;background:#fffefa;color:#24352c;padding:8px 14px;font:inherit;font-weight:750;text-decoration:none;box-shadow:0 2px 10px #24352c18;line-height:1.4}@media(max-width:600px){#jyListBtn{top:8px;left:8px;padding:7px 12px;font-size:13px}}
+</style></head><body><a id="jyListBtn" href="index.html?tab=jay" aria-label="Jay 에피소드 목록으로">☰ 목록</a><div id="readingSettings"><button type="button" aria-expanded="false" onclick="toggleReadingPanel()">⚙ 설정</button></div><div id="readingPanel" role="dialog" aria-label="글자 크기 설정"><strong>글자 크기</strong><div class="size-options"><button type="button" data-size="normal" onclick="setReadingSize('normal')">보통</button><button type="button" data-size="large" onclick="setReadingSize('large')">크게</button><button type="button" data-size="xlarge" onclick="setReadingSize('xlarge')">아주 크게</button></div><small>설정은 저장되며 모든 학습 페이지에 적용됩니다.</small></div><main class="wrap">
 <header class="top"><div class="eyebrow">JAY'S LIFE IN JAPAN · EP.25 · 2026.11.30 · JLPT N5</div><h1 class="title">빌린 책에 밑줄을 긋고 싶을 때</h1><p>도서관에서 빌린 첫 일본어 책. Jay는 모르는 단어를 만날 때마다 표시하고 싶어진다. 하지만 책은 도서관의 물건이다.</p><span class="tag">읽기 · 어휘 · 문법 · 쓰기 · 약 35분</span></header>
-<section class="card"><h2>1. 이야기 읽기</h2><p class="muted">창작 이야기 · 모든 한자에 후리가나 표기 · 문장 아래는 직역</p>
+<section class="card"><h2 class="step">STEP 1 · 이야기 읽기</h2><p class="muted">일본어 문장을 먼저 읽어 보세요. 각 문장 아래 흐리게 가려진 한국어 직역을 누르면 뜻이 나타납니다. 재생 버튼으로 전체 이야기 또는 원하는 문장을 들을 수 있습니다.</p><div class="audio-tools"><button class="audio-btn" type="button" onclick="playWholeStory()">▶ 전체 듣기</button><button class="audio-btn secondary" type="button" onclick="stopJapanese()">■ 정지</button></div><p id="audioStatus" class="audio-status" aria-live="polite">일본어 음성 재생 준비 완료</p><p class="muted">창작 이야기 · 모든 한자에 후리가나 표기 · 문장 아래는 직역</p>
 <div class="line"><div class="jp">1. ジェイさんは、図書館（としょかん）で借（か）りた本（ほん）を電車（でんしゃ）の中（なか）で読（よ）みます。</div><div class="ko" onclick="this.classList.toggle('revealed')" title="눌러서 번역 보기">제이 씨는 도서관에서 빌린 책을 전철 안에서 읽습니다.</div></div>
 <div class="line"><div class="jp">2. 知（し）らない言葉（ことば）が三（みっ）つありました。</div><div class="ko" onclick="this.classList.toggle('revealed')" title="눌러서 번역 보기">모르는 말이 세 개 있었습니다.</div></div>
 <div class="line"><div class="jp">3. ジェイさんは、その言葉（ことば）に線（せん）を引（ひ）きたいです。</div><div class="ko" onclick="this.classList.toggle('revealed')" title="눌러서 번역 보기">제이 씨는 그 말에 선을 긋고 싶습니다.</div></div>
@@ -15,14 +23,61 @@
 <div class="line"><div class="jp">8. 「ノートに書（か）くといいですよ」と田中（たなか）さんは教（おし）えます。</div><div class="ko" onclick="this.classList.toggle('revealed')" title="눌러서 번역 보기">“노트에 쓰면 좋아요”라고 다나카 씨는 알려줍니다.</div></div>
 <div class="line"><div class="jp">9. 家（いえ）に帰（かえ）ってから、ジェイさんは言葉（ことば）をノートに書（か）きます。</div><div class="ko" onclick="this.classList.toggle('revealed')" title="눌러서 번역 보기">집에 돌아간 다음, 제이 씨는 단어를 노트에 씁니다.</div></div>
 <div class="line"><div class="jp">10. それから、もう一度（いちど）本（ほん）を読（よ）みます。</div><div class="ko" onclick="this.classList.toggle('revealed')" title="눌러서 번역 보기">그리고 나서, 한 번 더 책을 읽습니다.</div></div></section>
-<section class="card"><h2>2. 핵심 어휘</h2><table class="table"><tr><th>일본어</th><th>읽기</th><th>뜻</th></tr><tr><td>図書館</td><td>としょかん</td><td>도서관</td></tr><tr><td>借りる</td><td>かりる</td><td>빌리다</td></tr><tr><td>本</td><td>ほん</td><td>책</td></tr><tr><td>電車</td><td>でんしゃ</td><td>전철</td></tr><tr><td>言葉</td><td>ことば</td><td>말, 단어</td></tr><tr><td>線を引く</td><td>せんをひく</td><td>선을 긋다</td></tr><tr><td>昼休み</td><td>ひるやすみ</td><td>점심시간</td></tr><tr><td>聞く</td><td>きく</td><td>묻다, 듣다</td></tr><tr><td>書く</td><td>かく</td><td>쓰다</td></tr><tr><td>もう一度</td><td>もういちど</td><td>한 번 더</td></tr></table></section>
-<section class="card"><h2>3. 핵심 문법</h2>
+<section class="card"><h2 class="step">STEP 2 · 핵심 어휘 10개</h2><table class="table"><tr><th>일본어</th><th>읽기</th><th>뜻</th></tr><tr><td>図書館</td><td>としょかん</td><td>도서관</td></tr><tr><td>借りる</td><td>かりる</td><td>빌리다</td></tr><tr><td>本</td><td>ほん</td><td>책</td></tr><tr><td>電車</td><td>でんしゃ</td><td>전철</td></tr><tr><td>言葉</td><td>ことば</td><td>말, 단어</td></tr><tr><td>線を引く</td><td>せんをひく</td><td>선을 긋다</td></tr><tr><td>昼休み</td><td>ひるやすみ</td><td>점심시간</td></tr><tr><td>聞く</td><td>きく</td><td>묻다, 듣다</td></tr><tr><td>書く</td><td>かく</td><td>쓰다</td></tr><tr><td>もう一度</td><td>もういちど</td><td>한 번 더</td></tr></table></section>
+<section class="card"><h2 class="step">STEP 3 · 오늘의 문법 4개</h2>
 <p><b>① ～てもいいですか</b><br>형태: 동사 て형 + もいいですか<br>의미: ~해도 됩니까? 허락을 구할 때 사용.<br>예문: ここに座（すわ）ってもいいですか。<br>직역: 여기에 앉아도 됩니까?</p>
 <p><b>② ～ないでください</b><br>형태: 동사ない형 + でください<br>의미: ~하지 말아 주세요.<br>예문: ここで写真（しゃしん）を撮（と）らないでください。<br>직역: 여기에서 사진을 찍지 말아 주세요.</p>
 <p><b>③ ～といいです</b><br>형태: 동사 사전형 + といいです<br>의미: ~하면 좋습니다. 조언이나 권유.<br>예문: 毎日（まいにち）少（すこ）し読（よ）むといいです。<br>직역: 매일 조금 읽으면 좋습니다.</p>
 <p><b>④ ～てから</b><br>형태: 동사 て형 + から<br>의미: ~하고 나서. 앞의 행동이 끝난 뒤 다음 행동.<br>예문: ご飯（はん）を食（た）べてから、勉強（べんきょう）します。<br>직역: 밥을 먹고 나서 공부합니다.</p></section>
-<section class="card"><h2>4. 생활 회화</h2><p class="muted">창작 대화 · 도서관 자료를 다루는 상황을 연습하기 위한 예문</p><p><b>ジェイ：</b>この本（ほん）に書（か）いてもいいですか。<br>이 책에 써도 됩니까?</p><p><b>田中：</b>いいえ、書（か）かないでください。<br>아니요, 쓰지 말아 주세요.</p><p><b>ジェイ：</b>わかりました。ノートに書（か）きます。<br>알겠습니다. 노트에 쓰겠습니다.</p><p><b>田中：</b>そのほうがいいですね。<br>그 편이 좋겠네요.</p></section>
-<section class="card"><h2>5. 상황 선택 미션</h2><p>도서관에서 책에 메모하고 싶다. 가장 적절한 행동은?</p><p>① 책 여백에 작게 쓴다. ② 별도 노트에 적는다. ③ 페이지를 접어 표시한다.</p><p><b>정답: ②</b> 도서관 자료에는 직접 쓰거나 훼손하지 말고 별도 노트에 기록하는 편이 안전하다. 실제 규정은 이용 도서관의 안내를 따른다.</p></section>
-<section class="card"><h2>6. 직접 문장 만들기</h2><ol><li>“여기에 앉아도 됩니까?”를 일본어로 쓰기.</li><li>“책에 쓰지 말아 주세요.”를 일본어로 쓰기.</li><li>“노트에 쓰면 좋습니다.”를 일본어로 쓰기.</li><li>“집에 돌아가고 나서 책을 읽습니다.”를 일본어로 쓰기.</li></ol><h3>정답과 해설</h3><ol><li>ここに座（すわ）ってもいいですか。 허락을 구하는 ～てもいいですか.</li><li>本（ほん）に書（か）かないでください。 금지를 부드럽게 요청하는 ～ないでください.</li><li>ノートに書（か）くといいです。 조언을 나타내는 ～といいです.</li><li>家（いえ）に帰（かえ）ってから、本（ほん）を読（よ）みます。 순서를 나타내는 ～てから.</li></ol></section>
-<section class="card"><h2>7. 실제 생활 정보와 창작 설정 구분</h2><p>이야기와 등장인물의 대화는 학습용 창작이다. 도서관 자료에 직접 쓰거나 밑줄을 긋는 행위는 자료 훼손으로 취급될 수 있으므로, 실제 이용 시 해당 도서관의 이용 안내를 확인한다. 이번 회차의 인물·장면·대사는 실제 발화 기록이 아니다.</p></section>
-</main><nav style="position:fixed;bottom:0;left:0;right:0;background:#fffefa;border-top:1px solid #e3e5d9;display:flex;justify-content:space-around;padding:10px"><a href="index.html?tab=jay">Jay 연재 목록</a><a href="index.html?tab=vocab">단어장</a><a href="index.html?tab=review">복습</a></nav></body></html>
+<section class="card"><h2 class="step">STEP 4 · 생활 회화</h2><p class="muted">창작 대화 · 도서관 자료를 다루는 상황을 연습하기 위한 예문</p><p><b>ジェイ：</b>この本（ほん）に書（か）いてもいいですか。<br>이 책에 써도 됩니까?</p><p><b>田中：</b>いいえ、書（か）かないでください。<br>아니요, 쓰지 말아 주세요.</p><p><b>ジェイ：</b>わかりました。ノートに書（か）きます。<br>알겠습니다. 노트에 쓰겠습니다.</p><p><b>田中：</b>そのほうがいいですね。<br>그 편이 좋겠네요.</p></section>
+<section class="card"><h2 class="step">STEP 6 · 상황 선택 미션</h2><p>도서관에서 책에 메모하고 싶다. 가장 적절한 행동은?</p><p>① 책 여백에 작게 쓴다. ② 별도 노트에 적는다. ③ 페이지를 접어 표시한다.</p><p><b>정답: ②</b> 도서관 자료에는 직접 쓰거나 훼손하지 말고 별도 노트에 기록하는 편이 안전하다. 실제 규정은 이용 도서관의 안내를 따른다.</p></section>
+<section class="card"><h2 class="step">STEP 7 · 직접 문장 만들기</h2><ol><li>“여기에 앉아도 됩니까?”를 일본어로 쓰기.</li><li>“책에 쓰지 말아 주세요.”를 일본어로 쓰기.</li><li>“노트에 쓰면 좋습니다.”를 일본어로 쓰기.</li><li>“집에 돌아가고 나서 책을 읽습니다.”를 일본어로 쓰기.</li></ol><h3>정답과 해설</h3><ol><li>ここに座（すわ）ってもいいですか。 허락을 구하는 ～てもいいですか.</li><li>本（ほん）に書（か）かないでください。 금지를 부드럽게 요청하는 ～ないでください.</li><li>ノートに書（か）くといいです。 조언을 나타내는 ～といいです.</li><li>家（いえ）に帰（かえ）ってから、本（ほん）を読（よ）みます。 순서를 나타내는 ～てから.</li></ol></section>
+<section class="card"><h2 class="step">STEP 5 · 일본 생활문화</h2><p>이야기와 등장인물의 대화는 학습용 창작이다. 도서관 자료에 직접 쓰거나 밑줄을 긋는 행위는 자료 훼손으로 취급될 수 있으므로, 실제 이용 시 해당 도서관의 이용 안내를 확인한다. 이번 회차의 인물·장면·대사는 실제 발화 기록이 아니다.</p></section>
+</main><nav class="bottom-nav" aria-label="주요 메뉴">
+<a href="index.html?tab=home"><span class="jy-ni"><img src="assets/img/menu-home.webp" alt="" width="30" height="30"></span>홈</a>
+<a href="index.html?tab=jay" class="current" aria-current="page"><span class="jy-ni"><img src="assets/img/menu-story.webp" alt="" width="30" height="30"></span>Jay</a>
+<a href="index.html?tab=lesson"><span class="jy-ni"><img src="assets/img/menu-jlpt.webp" alt="" width="30" height="30"></span>학습</a>
+<a href="index.html?tab=archive"><span class="jy-ni"><img src="assets/img/menu-chapter.webp" alt="" width="30" height="30"></span>챕터</a>
+<a href="index.html?tab=vocab"><span class="jy-ni"><img src="assets/img/menu-vocab.webp" alt="" width="30" height="30"></span>단어장</a>
+<a href="index.html?tab=review"><span class="jy-ni"><img src="assets/img/menu-schedule.webp" alt="" width="30" height="30"></span>복습</a>
+</nav><script>
+function storyLines(){return [...document.querySelectorAll('.line .jp')].slice(0,10).map(el=>el.textContent.replace(/[（(][^）)]*[）)]/g,'').replace(/^\s*\d+[.．、]?\s*/,'').trim());}
+function speakJapanese(text,label){const s=document.getElementById('audioStatus');if(!('speechSynthesis'in window)){s.textContent='이 브라우저는 일본어 음성 재생을 지원하지 않습니다.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.85;u.onstart=()=>s.textContent=label+' 재생 중';u.onend=()=>s.textContent=label+' 재생 완료';u.onerror=()=>s.textContent='음성 재생을 시작하지 못했습니다.';speechSynthesis.speak(u);}
+function playWholeStory(){speakJapanese(storyLines().join('。'),'전체 이야기');}
+function playSentence(n){const a=storyLines();if(a[n-1])speakJapanese(a[n-1],'문장 '+n);}
+function stopJapanese(){if('speechSynthesis'in window)speechSynthesis.cancel();const s=document.getElementById('audioStatus');if(s)s.textContent='음성을 정지했습니다.';}
+document.querySelectorAll('.line .jp').forEach((el,i)=>{const b=document.createElement('button');b.type='button';b.className='audio-btn small secondary';b.textContent='▶ 문장 '+(i+1)+' 듣기';b.style.marginTop='8px';b.onclick=()=>playSentence(i+1);el.insertAdjacentElement('afterend',b);});
+</script><script>function toggleAnswer(el){const visible=el.classList.toggle('show');el.setAttribute('aria-pressed',String(visible));el.title=visible?'다시 눌러 뜻 가리기':'눌러서 뜻 보기'}document.querySelectorAll('.answer').forEach(el=>{el.setAttribute('role','button');el.setAttribute('tabindex','0');el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAnswer(el)}})});</script><script>
+const storyJapanese = ["今日、ジェイは韓国から日本に来ました。","羽田空港に着いたとき、少し緊張しました。","大きなスーツケースを持って、駅へ行きました。","駅員さんに「すみません、品川駅まで行きたいです。切符はどこで買えますか」と聞きました。","駅員さんは「券売機で買えますよ」と教えました。","ジェイは駅の運賃表を見て、切符を一枚買いました。","改札機に切符を入れると、切符が出てきました。","ジェイは切符を取って、品川駅の近くのホテルでチェックインしました。","部屋に入ると、ジェイはほっとしました。","明日は不動産屋の佐藤さんと会って、部屋を見ます。"];
+function japaneseVoice(){
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  return voices.find(v => /^ja(-|_)/i.test(v.lang)) || null;
+}
+function speakJapanese(text, label){
+  const status=document.getElementById('audioStatus');
+  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+    status.textContent='이 브라우저에서는 음성 재생을 지원하지 않습니다. Chrome 등 최신 브라우저에서 열어 주세요.';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='ja-JP';
+  utterance.rate=0.85;
+  utterance.pitch=1;
+  const voice=japaneseVoice();
+  if(voice) utterance.voice=voice;
+  utterance.onstart=()=>{status.textContent=label+' 재생 중…';};
+  utterance.onend=()=>{status.textContent=label+' 재생 완료';};
+  utterance.onerror=()=>{status.textContent='음성 재생을 시작하지 못했습니다. 기기의 음성 서비스 설정을 확인해 주세요.';};
+  window.speechSynthesis.speak(utterance);
+}
+function playWholeStory(){speakJapanese(storyJapanese.join('。'), '전체 이야기');}
+function playSentence(button){speakJapanese(button.dataset.voice, button.textContent.replace('▶ ','').replace(' 듣기',''));}
+function stopJapanese(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const status=document.getElementById('audioStatus');
+  if(status) status.textContent='음성을 정지했습니다.';
+}
+</script><script>
+(function(){const key='jayReadingSize';function apply(v){const h=document.documentElement;h.classList.remove('reading-large','reading-xlarge');if(v==='large')h.classList.add('reading-large');if(v==='xlarge')h.classList.add('reading-xlarge');document.querySelectorAll('#readingPanel [data-size]').forEach(b=>b.classList.toggle('active',b.dataset.size===v));}window.setReadingSize=function(v){localStorage.setItem(key,v);apply(v)};window.toggleReadingPanel=function(){const p=document.getElementById('readingPanel');p.classList.toggle('open');document.querySelector('#readingSettings button').setAttribute('aria-expanded',p.classList.contains('open')?'true':'false')};const v=localStorage.getItem(key)||'normal';apply(v);})();
+</script></body></html>
