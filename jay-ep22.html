@@ -19,6 +19,8 @@
 .note{background:#f8f1e3;border-radius:11px;padding:12px;color:#796744;font-size:13px;margin-top:12px}
 .bottom-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:1000;justify-content:space-around;align-items:center;padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#fffefa;border-top:1px solid var(--line)}.bottom-nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:12px;padding:8px 1px}
 a{color:var(--green)}@media(max-width:600px){.wrap{margin:14px auto;padding:0 12px}.top,.card{padding:16px}.jp{font-size:18px}.table td,.table th{padding:8px 4px;font-size:14px}}
+
+.audio-tools{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 18px}.audio-btn{border:0;border-radius:10px;padding:10px 15px;background:#477657;color:#fff;font:inherit;font-weight:750;cursor:pointer}.audio-btn.secondary{background:#e8eee7;color:#24352c;border:1px solid #e3e5d9}.audio-btn.small{padding:6px 10px;font-size:13px;margin-top:8px}.audio-btn:focus-visible{outline:3px solid #c39b52;outline-offset:2px}.audio-status{font-size:13px;color:#718076;margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -113,4 +115,29 @@ a{color:var(--green)}@media(max-width:600px){.wrap{margin:14px auto;padding:0 12
 <script>
 function answer(btn,q,chosen,correct){const box=btn.closest('.quiz');box.querySelectorAll('.choice').forEach((b,i)=>{b.classList.remove('correct','wrong');if(i===correct)b.classList.add('correct');if(i===chosen&&chosen!==correct)b.classList.add('wrong')});document.getElementById('f'+q).classList.add('show')}
 </script>
-</body></html>
+<script>
+(function(){
+ const first=document.querySelector('section.card');
+ if(!first||first.querySelector('.audio-tools'))return;
+ const lines=[...first.querySelectorAll('.line .jp')];
+ if(!lines.length)return;
+ const controls=document.createElement('div');
+ controls.className='audio-tools';
+ controls.innerHTML='<button class="audio-btn" type="button" id="jayPlayAll">▶ 전체 읽어주기</button><button class="audio-btn secondary" type="button" id="jayStop">■ 읽기 정지</button>';
+ const intro=first.querySelector('p.muted');
+ if(intro)intro.after(controls);else first.querySelector('.step').after(controls);
+ const status=document.createElement('p');status.className='audio-status';status.id='jayAudioStatus';status.setAttribute('aria-live','polite');status.textContent='일본어 원문 선택 읽기 · N5 권장 속도 0.8배속 · 듣기 시험과 청해 연습 없음';controls.after(status);
+ function clean(t){return(t||'').replace(/（[ぁ-ゖァ-ヺー]+）/g,'').replace(/^\s*\d+[.．、]\s*/,'').replace(/\s+/g,' ').trim()}
+ const texts=lines.map(el=>clean(el.textContent));
+ function speak(text,label){
+  if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){status.textContent='이 브라우저에서는 일본어 음성 읽기를 지원하지 않습니다.';return}
+  const synth=window.speechSynthesis;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=0.8;
+  const v=synth.getVoices().find(x=>/^ja(-|_)/i.test(x.lang));if(v)u.voice=v;
+  u.onstart=()=>status.textContent=label+' 읽는 중';u.onend=()=>status.textContent=label+' 읽기 완료';u.onerror=()=>status.textContent='음성 읽기를 시작하지 못했습니다. 기기의 일본어 음성 지원을 확인해 주세요.';
+  synth.speak(u);
+ }
+ document.getElementById('jayPlayAll').addEventListener('click',()=>speak(texts.join('。'),'전체 이야기'));
+ document.getElementById('jayStop').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();status.textContent='읽기를 정지했습니다.'});
+ lines.forEach((el,i)=>{const b=document.createElement('button');b.type='button';b.className='audio-btn small secondary';b.textContent='▶ 문장 '+(i+1)+' 읽기';b.addEventListener('click',()=>speak(texts[i],'문장 '+(i+1)));el.after(b)});
+})();
+</script></body></html>
