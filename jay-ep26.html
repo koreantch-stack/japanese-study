@@ -50,7 +50,7 @@ html{--reading-zoom:1}html.reading-large{zoom:1.12}html.reading-xlarge{zoom:1.25
 <a href="index.html?tab=review"><span class="jy-ni"><img src="assets/img/menu-schedule.webp" alt="" width="30" height="30"></span>복습</a>
 </nav><script>
 function storyLines(){return [...document.querySelectorAll('.line .jp')].slice(0,10).map(el=>el.textContent.replace(/[（(][^）)]*[）)]/g,'').replace(/^\s*\d+[.．、]?\s*/,'').trim());}
-function speakJapanese(text,label){const s=document.getElementById('audioStatus');if(!('speechSynthesis'in window)){s.textContent='이 브라우저는 일본어 음성 재생을 지원하지 않습니다.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.85;u.onstart=()=>s.textContent=label+' 재생 중';u.onend=()=>s.textContent=label+' 재생 완료';u.onerror=()=>s.textContent='음성 재생을 시작하지 못했습니다.';speechSynthesis.speak(u);}
+function speakJapanese(text,label){const s=document.getElementById('audioStatus');if(!('speechSynthesis'in window)){s.textContent='이 브라우저는 일본어 음성 재생을 지원하지 않습니다.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate= 0.8;u.onstart=()=>s.textContent=label+' 재생 중';u.onend=()=>s.textContent=label+' 재생 완료';u.onerror=()=>s.textContent='음성 재생을 시작하지 못했습니다.';speechSynthesis.speak(u);}
 function playWholeStory(){speakJapanese(storyLines().join('。'),'전체 이야기');}
 function playSentence(n){const a=storyLines();if(a[n-1])speakJapanese(a[n-1],'문장 '+n);}
 function stopJapanese(){if('speechSynthesis'in window)speechSynthesis.cancel();const s=document.getElementById('audioStatus');if(s)s.textContent='음성을 정지했습니다.';}
@@ -70,7 +70,7 @@ function speakJapanese(text, label){
   window.speechSynthesis.cancel();
   const utterance=new SpeechSynthesisUtterance(text);
   utterance.lang='ja-JP';
-  utterance.rate=0.85;
+  utterance.rate= 0.8;
   utterance.pitch=1;
   const voice=japaneseVoice();
   if(voice) utterance.voice=voice;
