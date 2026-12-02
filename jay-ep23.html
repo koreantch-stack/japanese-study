@@ -8,6 +8,8 @@
 :root{--bg:#f6f4ec;--paper:#fffefa;--ink:#24352c;--muted:#718076;--green:#477657;--line:#e3e5d9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Noto Sans KR",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .wrap{max-width:850px;margin:28px auto;padding:0 16px}.top,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:15px}.top{background:linear-gradient(120deg,#e7eee9,#f3e7d6)}.eyebrow{font-size:12px;letter-spacing:1px;color:var(--green);font-weight:800}.title{font-size:clamp(28px,5vw,40px);line-height:1.25;margin:8px 0}.muted,.ko{color:var(--muted)}.jp{font-size:19px;font-weight:650;line-height:1.95}.line{padding:14px 0;border-bottom:1px dashed var(--line)}.line:last-child{border:0}.ko{margin-top:8px}.step{font-size:21px;margin:0 0 12px}.table{width:100%;border-collapse:collapse}.table td,.table th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}.table th{font-size:12px;color:var(--muted)}.answer{filter:blur(5px);cursor:pointer;display:inline-block;user-select:none;background:#edf1e9;border-radius:6px;padding:1px 6px}.answer.show{filter:none;user-select:text}.grammar{background:#f0f3e9;border-radius:13px;padding:14px;margin:10px 0}.example{border-top:1px solid #dfe6d9;padding-top:8px;margin-top:8px}.dialogue,.quiz,.writing{padding:12px 0;border-bottom:1px solid var(--line)}.dialogue:last-child,.quiz:last-child,.writing:last-child{border:0}.btn{display:inline-block;background:var(--green);color:white;text-decoration:none;border-radius:10px;padding:10px 15px;font:inherit;font-weight:750;border:0;cursor:pointer}.btn.secondary{background:#e8eee7;color:var(--ink);border:1px solid var(--line)}.choices{display:grid;gap:7px;margin:10px 0}.choice{width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}.choice.correct{border-color:#477657;background:#edf4eb}.choice.wrong{border-color:#b55a42;background:#f8e9e5}.feedback{display:none;padding:10px 12px;border-radius:10px;background:#edf4eb;margin-top:8px;font-size:14px}.feedback.show{display:block}.note{background:#f8f1e3;border-radius:11px;padding:12px;color:#796744;font-size:13px;margin-top:12px}.bottom-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:1000;justify-content:space-around;align-items:center;padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#fffefa;border-top:1px solid var(--line)}.bottom-nav a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:12px;padding:8px 1px}@media(max-width:600px){.wrap{margin:14px auto;padding:0 12px}.top,.card{padding:16px}.jp{font-size:18px}.table td,.table th{padding:8px 4px;font-size:14px}}
+
+.audio-tools{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 18px}.audio-btn{border:0;border-radius:10px;padding:10px 15px;background:#477657;color:#fff;font:inherit;font-weight:750;cursor:pointer}.audio-btn.secondary{background:#e8eee7;color:#24352c;border:1px solid #e3e5d9}.audio-btn.small{padding:6px 10px;font-size:13px;margin-top:8px}.audio-btn:focus-visible{outline:3px solid #c39b52;outline-offset:2px}.audio-status{font-size:13px;color:#718076;margin:4px 0 10px}
 </style>
 </head>
 <body><main class="wrap">
@@ -59,4 +61,29 @@
 <nav class="bottom-nav"><a href="index.html">🏠<br>홈</a><a href="index.html?tab=jay" style="color:var(--green);font-weight:850">🌸<br>Jay</a><a href="index.html?tab=jlpt">⛩️<br>JLPT</a><a href="index.html?tab=vocab">📚<br>단어장</a><a href="index.html?tab=review">🗓️<br>복습</a></nav>
 <script>
 function answer(btn,q,chosen,correct){const box=btn.closest('.quiz');box.querySelectorAll('.choice').forEach((b,i)=>{b.classList.remove('correct','wrong');if(i===correct)b.classList.add('correct');if(i===chosen&&chosen!==correct)b.classList.add('wrong')});document.getElementById('f'+q).classList.add('show')}
+</script><script>
+(function(){
+ const first=document.querySelector('section.card');
+ if(!first||first.querySelector('.audio-tools'))return;
+ const lines=[...first.querySelectorAll('.line .jp')];
+ if(!lines.length)return;
+ const controls=document.createElement('div');
+ controls.className='audio-tools';
+ controls.innerHTML='<button class="audio-btn" type="button" id="jayPlayAll">▶ 전체 읽어주기</button><button class="audio-btn secondary" type="button" id="jayStop">■ 읽기 정지</button>';
+ const intro=first.querySelector('p.muted');
+ if(intro)intro.after(controls);else first.querySelector('.step').after(controls);
+ const status=document.createElement('p');status.className='audio-status';status.id='jayAudioStatus';status.setAttribute('aria-live','polite');status.textContent='일본어 원문 선택 읽기 · N5 권장 속도 0.8배속 · 듣기 시험과 청해 연습 없음';controls.after(status);
+ function clean(t){return(t||'').replace(/（[ぁ-ゖァ-ヺー]+）/g,'').replace(/^\s*\d+[.．、]\s*/,'').replace(/\s+/g,' ').trim()}
+ const texts=lines.map(el=>clean(el.textContent));
+ function speak(text,label){
+  if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){status.textContent='이 브라우저에서는 일본어 음성 읽기를 지원하지 않습니다.';return}
+  const synth=window.speechSynthesis;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=0.8;
+  const v=synth.getVoices().find(x=>/^ja(-|_)/i.test(x.lang));if(v)u.voice=v;
+  u.onstart=()=>status.textContent=label+' 읽는 중';u.onend=()=>status.textContent=label+' 읽기 완료';u.onerror=()=>status.textContent='음성 읽기를 시작하지 못했습니다. 기기의 일본어 음성 지원을 확인해 주세요.';
+  synth.speak(u);
+ }
+ document.getElementById('jayPlayAll').addEventListener('click',()=>speak(texts.join('。'),'전체 이야기'));
+ document.getElementById('jayStop').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();status.textContent='읽기를 정지했습니다.'});
+ lines.forEach((el,i)=>{const b=document.createElement('button');b.type='button';b.className='audio-btn small secondary';b.textContent='▶ 문장 '+(i+1)+' 읽기';b.addEventListener('click',()=>speak(texts[i],'문장 '+(i+1)));el.after(b)});
+})();
 </script></body></html>
