@@ -82,6 +82,6 @@ function answer(btn,q,chosen,correct){const box=btn.closest('.quiz');box.querySe
  }
  document.getElementById('jayPlayAll').addEventListener('click',()=>speak(texts.join('。'),'전체 이야기'));
  document.getElementById('jayStop').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();status.textContent='읽기를 정지했습니다.'});
- lines.forEach((el,i)=>{const b=document.createElement('button');b.type='button';b.className='audio-btn small secondary';b.textContent='▶ 문장 '+(i+1)+' 읽기';b.addEventListener('click',()=>speak(texts[i],'문장 '+(i+1)));el.after(b)});
+ lines.forEach((el,i)=>{const b=document.createElement('button');b.type='button';b.className='audio-btn small secondary';b.textContent='🔊 문장 읽기';b.setAttribute('aria-label','문장 '+(i+1)+' 읽기');b.addEventListener('click',()=>speak(texts[i],'문장 '+(i+1)));el.after(b)});
 })();
 </script></body></html>
