@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ec"><title>EP.31 책갈피가 사라진 아침 | Jay's Life in Japan</title>
+<style>
+:root{--bg:#f6f4ec;--paper:#fffefa;--ink:#24352c;--muted:#718076;--green:#477657;--pale:#e8f0e6;--line:#e3e5d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Noto Sans KR",sans-serif}.wrap{max-width:850px;margin:28px auto;padding:0 16px}.top,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:15px}.top{background:linear-gradient(120deg,#e7eee9,#f3e7d6)}a{color:var(--green)}.eyebrow{font-size:12px;letter-spacing:1px;color:var(--green);font-weight:800}.title{font-size:clamp(28px,5vw,40px);line-height:1.25;margin:8px 0}.muted,.ko{color:var(--muted)}.jp{font-size:19px;font-weight:650;line-height:1.9}.line{padding:13px 0;border-bottom:1px dashed var(--line)}.line:last-child{border:0}.ko{margin-top:3px}.step{font-size:21px;margin:0 0 12px}.table{width:100%;border-collapse:collapse}.table td,.table th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}.table th{font-size:12px;color:var(--muted)}.grammar{background:#f0f3e9;border-radius:13px;padding:14px;margin:10px 0}.example{border-top:1px solid #dfe6d9;padding-top:8px;margin-top:8px}.answer{filter:blur(5px);cursor:pointer;display:inline-block;user-select:none;background:#edf1e9;border-radius:6px;padding:1px 6px;transition:filter .18s,background .18s}.answer.show{filter:none;user-select:text;background:transparent}.answer:focus-visible{outline:2px solid var(--green);outline-offset:3px}.note{background:#f8f1e3;border-radius:11px;padding:12px;color:#796744;font-size:13px}.btn{display:inline-block;background:var(--green);color:white;text-decoration:none;border-radius:10px;padding:9px 14px;font-weight:700}
+.audio-tools{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 18px}.audio-btn{border:0;border-radius:10px;padding:10px 15px;background:var(--green);color:#fff;font:inherit;font-weight:750;cursor:pointer}.audio-btn.secondary{background:#e8eee7;color:var(--ink);border:1px solid var(--line)}.audio-btn.small{padding:6px 10px;font-size:13px;margin-top:8px}.audio-btn:focus-visible{outline:3px solid #c39b52;outline-offset:2px}.audio-status{font-size:13px;color:var(--muted);margin:4px 0 10px}.line .jp{margin-bottom:2px}
+.bottom-nav{position:fixed!important;display:flex!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:2147483000!important;width:100%!important;max-width:none!important;min-height:62px;transform:none!important;justify-content:space-around;align-items:center;gap:2px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#fffefa!important;backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(36,53,44,.10)}
+.bottom-nav a{flex:1;min-width:0;text-align:center;text-decoration:none;color:var(--muted);font-size:11px;line-height:1.35;padding:3px 1px}
+.bottom-nav a span{display:block;font-size:19px;line-height:1.3;margin-bottom:2px}
+.bottom-nav a.current{color:var(--green);font-weight:850}
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+
+/* Shared reading-size control */
+#readingSettings{position:fixed;top:10px;right:12px;z-index:2147483001;font:inherit}
+#readingSettings button{border:1px solid #d8dfd5;border-radius:999px;background:#fffefa;color:#24352c;padding:8px 12px;font-weight:750;box-shadow:0 2px 10px #24352c18;cursor:pointer}
+#readingPanel{display:none;position:fixed;top:54px;right:12px;z-index:2147483002;width:min(280px,calc(100vw - 24px));padding:14px;background:#fffefa;border:1px solid #d8dfd5;border-radius:14px;box-shadow:0 8px 28px #24352c25;color:#24352c}
+#readingPanel.open{display:block}#readingPanel strong{display:block;margin-bottom:10px}#readingPanel .size-options{display:flex;gap:6px}#readingPanel .size-options button{flex:1;border:1px solid #d8dfd5;border-radius:9px;padding:9px 5px;background:#f2f4ee;color:#24352c;font-size:13px}#readingPanel .size-options button.active{background:#477657;color:white;border-color:#477657}#readingPanel small{display:block;margin-top:9px;color:#718076;font-size:12px}
+html{--reading-zoom:1}html.reading-large{zoom:1.12}html.reading-xlarge{zoom:1.25}
+@media(max-width:600px){#readingSettings{top:8px;right:8px}#readingSettings button{padding:7px 10px;font-size:13px}}
+.bottom-nav a span.jy-ni{display:block;height:30px;margin-bottom:1px}.bottom-nav a span.jy-ni img{width:30px;height:30px;object-fit:contain;display:inline-block;vertical-align:top}#jyListBtn{position:fixed;top:10px;left:12px;z-index:2147483001;border:1px solid #d8dfd5;border-radius:999px;background:#fffefa;color:#24352c;padding:8px 14px;font:inherit;font-weight:750;text-decoration:none;box-shadow:0 2px 10px #24352c18;line-height:1.4}@media(max-width:600px){#jyListBtn{top:8px;left:8px;padding:7px 12px;font-size:13px}}
+</style></head><body><a id="jyListBtn" href="index.html?tab=jay" aria-label="Jay 에피소드 목록으로">☰ 목록</a><div id="readingSettings"><button type="button" aria-expanded="false" onclick="toggleReadingPanel()">⚙ 설정</button></div><div id="readingPanel" role="dialog" aria-label="글자 크기 설정"><strong>글자 크기</strong><div class="size-options"><button type="button" data-size="normal" onclick="setReadingSize('normal')">보통</button><button type="button" data-size="large" onclick="setReadingSize('large')">크게</button><button type="button" data-size="xlarge" onclick="setReadingSize('xlarge')">아주 크게</button></div><small>설정은 저장되며 모든 학습 페이지에 적용됩니다.</small></div><main class="wrap">
+<header class="top"><div class="eyebrow">JAY'S LIFE IN JAPAN · SEASON 1 · 2026.12.06</div><h1 class="title">EP.31. 책갈피가 사라진 아침</h1><p class="muted">日曜日（にちようび）の朝（あさ） · 일요일 아침, 책갈피를 찾다</p><p>토요일 아침에 만든 파란 별 책갈피. 일요일 아침, Jay는 책을 펼치지만 책갈피가 보이지 않는다. 집 안을 살펴보다 의자 아래에서 찾는다.</p><div class="note">JLPT N5 중심 · 약 35분 · 어휘·문법·읽기·쓰기 · 학습용 창작 이야기와 대화</div></header>
+<section class="card"><h2 class="step">STEP 1 · 이야기 읽기</h2><p class="muted">이야기와 대화는 학습용 창작입니다. 각 문장 아래 직역을 눌러 확인하세요.</p><div class="audio-tools"><button class="audio-btn" type="button" onclick="playWholeStory()">▶ 전체 읽어주기</button><button class="audio-btn secondary" type="button" onclick="stopJapanese()">■ 읽기 정지</button></div><p id="audioStatus" class="audio-status" aria-live="polite">일본어 원문 선택 낭독 · 학습용 낭독이며 듣기 시험이 아닙니다 · 기본 속도 0.8배속</p><div class="line"><div class="jp">⓪1 日曜日（にちようび）の朝（あさ）、ジェイは家（いえ）で本（ほん）を読（よ）みます。</div><button class="audio-btn small secondary sentence-audio" type="button" data-voice="日曜日の朝、ジェイは家で本を読みます。" onclick="playSentence(this)" aria-label="문장 1 읽기">🔊 문장 읽기</button><div class="ko answer" tabindex="0" role="button" aria-label="한국어 직역 보기 또는 가리기" aria-pressed="false" title="눌러서 직역 보기" onclick="toggleAnswer(this)">일요일 아침, 제이는 집에서 책을 읽습니다.</div></div>
+<div class="line"><div class="jp">⓪2 本（ほん）を開（ひら）きます。</div><button class="audio-btn small secondary sentence-audio" type="button" data-voice="本を開きます。" onclick="playSentence(this)" aria-label="문장 2 읽기">🔊 문장 읽기</button><div class="ko answer" tabindex="0" role="button" aria-label="한국어 직역 보기 또는 가리기" aria-pressed="false" title="눌러서 직역 보기" onclick="toggleAnswer(this)">책을 엽니다.</div></div>
+<div class="line"><div class="jp">⓪3 でも、しおりがありません。</div><button class="audio-btn small secondary sentence-audio" type="button" data-voice="でも、しおりがありません。" onclick="playSentence(this)" aria-label="문장 3 읽기">🔊 문장 읽기</button><div class="ko answer" tabindex="0" role="button" aria-label="한국어 직역 보기 또는 가리기" aria-pressed="false" title="눌러서 직역 보기" onclick="toggleAnswer(this)">하지만, 책갈피가 없습니다.</div></div>
+<div class="line"><div class="jp">⓪4 ジェイは机（つくえ）の上（うえ）を見（み）ます。</div><button class="audio-btn small secondary sentence-audio" type="button" data-voice="ジェイは机の上を見ます。" onclick="playSentence(this)" aria-label="문장 4 읽기">🔊 문장 읽기</button><div class="ko answer" tabindex="0" role="button" aria-label="한국어 직역 보기 또는 가리기" aria-pressed="false" title="눌러서 직역 보기" onclick="toggleAnswer(this)">제이는 책상 위를 봅니다.</div></div>
+<div class="line"><div class="jp">⓪5 しおりは机（つくえ）の上（うえ）にありません。</div><button class="audio-btn small secondary sentence-audio" type="button" data-voice="しおりは机の上にありません。" onclick="playSentence(this)" aria-label="문장 5 읽기">🔊 문장 읽기</button><div class="ko answer" tabindex="0" role="button" aria-label="한국어 직역 보기 또는 가리기" aria-pressed="false" title="눌러서 직역 보기" onclick="toggleAnswer(this)">책갈피는 책상 위에 없습니다.</div></div>
+<div class="line"><div class="jp">⓪6 いすの下（した）に、青（あお）いしおりがあります。</div><button class="audio-btn small secondary sentence-audio" type="button" data-voice="いすの下に、青いしおりがあります。" onclick="playSentence(this)" aria-label="문장 6 읽기">🔊 문장 읽기</button><div class="ko answer" tabindex="0" role="button" aria-label="한국어 직역 보기 또는 가리기" aria-pressed="false" title="눌러서 직역 보기" onclick="toggleAnswer(this)">의자 아래에, 파란 책갈피가 있습니다.</div></div>
+<div class="line"><div class="jp">⓪7 ジェイはしおりを取（と）って、本（ほん）にはさみます。</div><button class="audio-btn small secondary sentence-audio" type="button" data-voice="ジェイはしおりを取って、本にはさみます。" onclick="playSentence(this)" aria-label="문장 7 읽기">🔊 문장 읽기</button><div class="ko answer" tabindex="0" role="button" aria-label="한국어 직역 보기 또는 가리기" aria-pressed="false" title="눌러서 직역 보기" onclick="toggleAnswer(this)">제이는 책갈피를 집어서, 책에 끼웁니다.</div></div>
+<div class="line"><div class="jp">⓪8 ジェイはまた本（ほん）を読（よ）みます。</div><button class="audio-btn small secondary sentence-audio" type="button" data-voice="ジェイはまた本を読みます。" onclick="playSentence(this)" aria-label="문장 8 읽기">🔊 문장 읽기</button><div class="ko answer" tabindex="0" role="button" aria-label="한국어 직역 보기 또는 가리기" aria-pressed="false" title="눌러서 직역 보기" onclick="toggleAnswer(this)">제이는 다시 책을 읽습니다.</div></div></section>
+<section class="card"><h2 class="step">STEP 2 · 핵심 어휘 8개</h2><p class="muted">뜻을 가린 부분을 눌러 확인하세요.</p><table class="table"><tr><th>일본어</th><th>읽기</th><th>뜻</th></tr>
+<tr><td>日曜日</td><td>にちようび</td><td class="answer" onclick="toggleAnswer(this)">일요일</td></tr><tr><td>朝</td><td>あさ</td><td class="answer" onclick="toggleAnswer(this)">아침</td></tr><tr><td>開く</td><td>ひらく</td><td class="answer" onclick="toggleAnswer(this)">열다</td></tr><tr><td>しおり</td><td>しおり</td><td class="answer" onclick="toggleAnswer(this)">책갈피</td></tr><tr><td>机</td><td>つくえ</td><td class="answer" onclick="toggleAnswer(this)">책상</td></tr><tr><td>上</td><td>うえ</td><td class="answer" onclick="toggleAnswer(this)">위</td></tr><tr><td>いす</td><td>いす</td><td class="answer" onclick="toggleAnswer(this)">의자</td></tr><tr><td>下</td><td>した</td><td class="answer" onclick="toggleAnswer(this)">아래</td></tr></table></section>
+<section class="card"><h2 class="step">STEP 3 · 핵심 문법 4개</h2>
+<div class="grammar"><b>① 장소 + に + あります</b><p>사물이나 사람이 존재하는 장소를 나타냅니다.</p><div class="example"><div class="jp">いすの下（した）に、しおりがあります。</div><div class="ko">의자 아래에, 책갈피가 있습니다.</div></div></div>
+<div class="grammar"><b>② 장소 + に + ありません</b><p>사물이 그 장소에 없다는 뜻입니다. あります의 부정형입니다.</p><div class="example"><div class="jp">しおりは机（つくえ）の上（うえ）にありません。</div><div class="ko">책갈피는 책상 위에 없습니다.</div></div></div>
+<div class="grammar"><b>③ 명사 + の + 위치</b><p>사물의 위치 관계를 나타냅니다.</p><div class="example"><div class="jp">机（つくえ）の上（うえ）を見（み）ます。</div><div class="ko">책상 위를 봅니다.</div></div></div>
+<div class="grammar"><b>④ でも · 하지만</b><p>앞의 내용과 반대되거나 다른 내용을 이어 줍니다.</p><div class="example"><div class="jp">でも、しおりがありません。</div><div class="ko">하지만, 책갈피가 없습니다.</div></div></div></section>
+<section class="card"><h2 class="step">STEP 4 · 생활 회화</h2><p class="muted">아파트 입구에서 다나카 씨를 만나는 상황의 학습용 창작 대화입니다. 실제 발화를 옮긴 것이 아닙니다.</p>
+<div class="example"><b>田中（たなか）さん：</b><div class="jp">本（ほん）はおもしろいですか。</div><div class="ko">책은 재미있습니까?</div></div><div class="example"><b>ジェイ：</b><div class="jp">はい。でも、しおりがありませんでした。</div><div class="ko">네. 하지만, 책갈피가 없었습니다.</div></div><div class="example"><b>田中（たなか）さん：</b><div class="jp">どこにありましたか。</div><div class="ko">어디에 있었습니까?</div></div><div class="example"><b>ジェイ：</b><div class="jp">いすの下（した）にありました。</div><div class="ko">의자 아래에 있었습니다.</div></div></section>
+<section class="card"><h2 class="step">STEP 5 · 오늘의 생활 장면</h2><p>책갈피가 책에서 빠져 바닥에 떨어지는 일은 집에서 충분히 일어날 수 있는 작은 상황입니다. 이번 장면과 대화는 학습용 창작이며, 특정 도서관의 규정이나 서비스를 설명하지 않습니다.</p></section>
+<section class="card"><h2 class="step">STEP 6 · 상황 선택 미션</h2>
+<div class="grammar"><b>미션 1. 의자 아래에 책갈피가 있습니다.</b><p>A. いすの下にしおりがあります。</p><p>B. いすの下をしおりがあります。</p><p>C. いすの下でしおりがあります。</p><p class="answer" onclick="toggleAnswer(this)">정답 A. 존재하는 장소에는 に를 사용합니다.</p></div>
+<div class="grammar"><b>미션 2. 책상 위에 없습니다.</b><p>A. 机の上にありません。</p><p>B. 机の上をありません。</p><p>C. 机の上でありません。</p><p class="answer" onclick="toggleAnswer(this)">정답 A. あります의 부정은 ありません입니다.</p></div>
+<div class="grammar"><b>미션 3. 하지만 책갈피가 없습니다.</b><p>A. そして、しおりがありません。</p><p>B. でも、しおりがありません。</p><p>C. それから、しおりがありません。</p><p class="answer" onclick="toggleAnswer(this)">정답 B. でも는 하지만이라는 뜻입니다.</p></div>
+<div class="grammar"><b>미션 4. 책상 위를 봅니다.</b><p>A. 机の上に見ます。</p><p>B. 机の上を見ます。</p><p>C. 机の上が見ます。</p><p class="answer" onclick="toggleAnswer(this)">정답 B. 見ます의 목적어에는 を를 사용합니다.</p></div></section>
+<section class="card"><h2 class="step">STEP 7 · 직접 문장 만들기</h2>
+<div class="line"><b>1. 일요일 아침에 집에서 책을 읽습니다.</b><p class="answer" onclick="toggleAnswer(this)">日曜日（にちようび）の朝（あさ）、家（いえ）で本（ほん）を読（よ）みます。</p></div>
+<div class="line"><b>2. 책상 위에 책갈피가 없습니다.</b><p class="answer" onclick="toggleAnswer(this)">机（つくえ）の上（うえ）にしおりがありません。</p></div>
+<div class="line"><b>3. 의자 아래에 파란 책갈피가 있습니다.</b><p class="answer" onclick="toggleAnswer(this)">いすの下（した）に青（あお）いしおりがあります。</p></div>
+<div class="line"><b>4. 책갈피를 책에 끼웁니다.</b><p class="answer" onclick="toggleAnswer(this)">しおりを本（ほん）にはさみます。</p></div><p class="note">먼저 직접 문장을 만든 뒤 정답을 눌러 확인하세요.</p></section>
+<section class="card"><h2 class="step">오늘의 학습 마무리</h2><p>읽기·직역 8분 · 어휘 7분 · 문법 8분 · 회화 4분 · 미션 4분 · 작문 4분 · 총 약 35분.</p><p class="note">핵심: 장소에 존재하는 사물은 にあります, 없을 때는 にありません. 위치는 の로 연결합니다.</p></section>
+<section class="card"><h2 class="step">다음 이야기 · EP.32</h2><b>책을 읽으러 도서관에 가다</b><p>책갈피를 챙긴 Jay가 도서관으로 향하는 일요일 오후의 이야기로 이어집니다.</p><a class="btn" href="index.html?tab=jay">Jay 연재 목록</a></section></main><nav class="bottom-nav" aria-label="주요 메뉴">
+<a href="index.html?tab=home"><span class="jy-ni"><img src="assets/img/menu-home.webp" alt="" width="30" height="30"></span>홈</a>
+<a href="index.html?tab=jay" class="current" aria-current="page"><span class="jy-ni"><img src="assets/img/menu-story.webp" alt="" width="30" height="30"></span>Jay</a>
+<a href="index.html?tab=lesson"><span class="jy-ni"><img src="assets/img/menu-jlpt.webp" alt="" width="30" height="30"></span>학습</a>
+<a href="index.html?tab=archive"><span class="jy-ni"><img src="assets/img/menu-chapter.webp" alt="" width="30" height="30"></span>챕터</a>
+<a href="index.html?tab=vocab"><span class="jy-ni"><img src="assets/img/menu-vocab.webp" alt="" width="30" height="30"></span>단어장</a>
+<a href="index.html?tab=review"><span class="jy-ni"><img src="assets/img/menu-schedule.webp" alt="" width="30" height="30"></span>복습</a>
+</nav><script>function toggleAnswer(el){const visible=el.classList.toggle('show');el.setAttribute('aria-pressed',String(visible));el.title=visible?'다시 눌러 뜻 가리기':'눌러서 뜻 보기'}document.querySelectorAll('.answer').forEach(el=>{el.setAttribute('role','button');el.setAttribute('tabindex','0');el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAnswer(el)}})});</script><script>
+const storyJapanese = ["日曜日の朝、ジェイは家で本を読みます。","本を開きます。","でも、しおりがありません。","ジェイは机の上を見ます。","しおりは机の上にありません。","いすの下に、青いしおりがあります。","ジェイはしおりを取って、本にはさみます。","ジェイはまた本を読みます。"];
+function japaneseVoice(){
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  return voices.find(v => /^ja(-|_)/i.test(v.lang)) || null;
+}
+function speakJapanese(text, label){
+  const status=document.getElementById('audioStatus');
+  if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+    status.textContent='이 브라우저에서는 음성 재생을 지원하지 않습니다. Chrome 등 최신 브라우저에서 열어 주세요.';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='ja-JP';
+  utterance.rate= 0.8;
+  utterance.pitch=1;
+  const voice=japaneseVoice();
+  if(voice) utterance.voice=voice;
+  utterance.onstart=()=>{status.textContent=label+' 재생 중…';};
+  utterance.onend=()=>{status.textContent=label+' 재생 완료';};
+  utterance.onerror=()=>{status.textContent='음성 재생을 시작하지 못했습니다. 기기의 음성 서비스 설정을 확인해 주세요.';};
+  window.speechSynthesis.speak(utterance);
+}
+function playWholeStory(){speakJapanese(storyJapanese.join('。'), '전체 이야기');}
+function playSentence(button){speakJapanese(button.dataset.voice, button.textContent.replace('▶ ','').replace(' 듣기',''));}
+function stopJapanese(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const status=document.getElementById('audioStatus');
+  if(status) status.textContent='음성을 정지했습니다.';
+}
+
+</script><script>
+(function(){const key='jayReadingSize';function apply(v){const h=document.documentElement;h.classList.remove('reading-large','reading-xlarge');if(v==='large')h.classList.add('reading-large');if(v==='xlarge')h.classList.add('reading-xlarge');document.querySelectorAll('#readingPanel [data-size]').forEach(b=>b.classList.toggle('active',b.dataset.size===v));}window.setReadingSize=function(v){localStorage.setItem(key,v);apply(v)};window.toggleReadingPanel=function(){const p=document.getElementById('readingPanel');p.classList.toggle('open');document.querySelector('#readingSettings button').setAttribute('aria-expanded',p.classList.contains('open')?'true':'false')};const v=localStorage.getItem(key)||'normal';apply(v);})();
+</script></body></html>
